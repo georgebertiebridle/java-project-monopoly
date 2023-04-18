@@ -25,7 +25,7 @@ public final class Application {
 
         logger.info("Application Started with args:{}", String.join(",", args));
 
-        System.out.println("Hello. Welcome to Monopoly.");
+        System.out.println("Hello. Welcome to George's Monopoly.");
 
         logger.info("Application closing");
     }
