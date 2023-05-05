@@ -1,7 +1,12 @@
 package com.cm6123.monopoly.app;
 
+import com.cm6123.monopoly.game.*;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.ArrayList;
+import java.util.Scanner;
 
 
 public final class Application {
@@ -28,7 +33,17 @@ public final class Application {
         System.out.println("Hello. Welcome to George's Monopoly.");
 
         logger.info("Application closing");
+        Scanner input = new Scanner(System.in);
+        Players play = new Players();
+        Player player = new Player();
+        Board board = new Board();
+        Monopoly mon = new Monopoly();
+
+//        System.out.print(list);
+        System.out.println(mon.playerTurn());
+//
+//        Square square1 = board.createSquare(4);
+//        System.out.println(square1.getName());
+
     }
-
-
 }
