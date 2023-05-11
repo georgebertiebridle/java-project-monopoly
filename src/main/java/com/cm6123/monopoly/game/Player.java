@@ -5,84 +5,182 @@ import com.cm6123.monopoly.dice.Dice;
 import java.util.*;
 import java.util.Scanner;
 
+import static javax.swing.UIManager.get;
+
 public class Player {
-    private int startPosition;
+    /**
+     * The current position of the player on the board.
+     */
     private int currentPosition;
+    /**
+     * The amount of money the player currently has.
+     */
     private int money = 1000;
+    /**
+     * The Players object that holds the list of player names.
+     */
     private Players playersObj = new Players();
-    // Calling this method to get the list of players
+    /**
+     * The list of player names.
+     */
     protected ArrayList<String> playersList = playersObj.getPlayers();
+    /**
+     * The list of properties owned by the player.
+     */
     private ArrayList<Property> properties = new ArrayList<Property>();
+    /**
+     * The name of the player.
+     */
     private String name;
-
-
+    /**
+     * The Board object representing the game board.
+     */
+    private Board board;
+    /**
+     * Constructs a new Player object with a starting position of 0.
+     */
     public Player(){
-        startPosition = 0;
         currentPosition = 0;
     }
-
-    public Player(String name, int playerPostition){
+    /**
+     * Constructs a new Player object with the specified name, starting position, and game board.
+     *
+     * @param name the name of the player
+     * @param playerPosition the starting position of the player on the board
+     * @param board the game board
+     */
+    public Player(String name, int playerPostition, Board board){
         this.name = name;
-        currentPosition = playerPostition;
+        this.currentPosition = playerPostition;
+        this.board = board;
     }
-
-    public String getName(){
+    /**
+     * Returns the name of this player.
+     *
+     * @return the name of this player
+     */
+    public String getName() {
         return name;
     }
-
-    // money getter and adder
+    /**
+     * Adds the specified amount of money to this player's balance.
+     *
+     * @param amount the amount of money to add (can be negative to subtract money)
+     */
     public void addMoney(int amount) {
         this.money += amount;
     }
-
-    public int getMoney() { return money; }
-
-    public int getStartPosition() { return startPosition; }
-
-    public void setCurrentPosition(int newPosition){
-        this.currentPosition = newPosition;
+    /**
+     * Returns the current amount of money this player has.
+     *
+     * @return the current amount of money this player has
+     */
+    public int getMoney() {
+        return money;
     }
-    public int getCurrentPosition() { return currentPosition; }
-
+    /**
+     * Sets the current position of this player on the game board.
+     *
+     * @param currentPosition the position to set for this player
+     */
+    public void setCurrentPosition(int currentPosition) {
+        this.currentPosition = currentPosition;
+    }
+    /**
+     * Returns the current position of this player on the game board.
+     *
+     * @return the current position of this player on the game board
+     */
+    public int getCurrentPosition() {
+        return currentPosition;
+    }
+    /**
+     * Rolls a six-sided die and returns the result.
+     *
+     * @return a random integer between 1 and 6 (inclusive)
+     */
     public int diceRoll() {
         Dice dice = new Dice(6);
-        return dice.roll();    }
-
-    public void move(int currentPlayerIndex) {
-        Board board = new Board();
+        return dice.roll();
+    }
+    /**
+     * Rolls the dice and moves the player's position on the board.
+     * If the player passes or lands on the last square of the board, they collect $200.
+     * If the current square is a Property or Trainstation, the player is prompted to purchase it.
+     * If the current square is a TaxOffice, the player pays the tax.
+     *
+     * @param currentPlayerIndex the index of the current player in the players list
+     * @param board              the game board
+     * @return false if the player is unable to move (e.g., bankrupt), true otherwise
+     */
+    public boolean move(int currentPlayerIndex, Board board, ArrayList<Player> players) {
         int roll = diceRoll();
-        currentPosition += roll;
+        int newPosition = currentPosition += roll;
         System.out.println("You rolled a " + roll);
-        Square currentSquare = board.getCurrentSquare(this);
 
-        if (currentPosition >= 16) {
-            System.out.println(playersList.get(currentPlayerIndex) + " passed GO and collected $200");
+        String player = players.get(currentPlayerIndex).getName() + " Current position: " + currentPosition;
+//        System.out.println(players.get(currentPlayerIndex).getName());
+        if (newPosition >= board.getNumSquares()) {
+            System.out.println(getName() + " passed GO and collected $200");
             addMoney(200);
-            currentPosition = (currentPosition %= 16);
+            newPosition = newPosition % board.getNumSquares();
         }
 
-        currentPosition = (currentPosition %= 16);
-
-            System.out.println("Landed on " + currentSquare.getName());
+        setCurrentPosition(newPosition);
+        Square currentSquare = board.getCurrentSquare(this);
+        System.out.println("Landed on " + currentSquare.getName());
             Scanner input = new Scanner(System.in);
-            if (currentSquare instanceof Property || currentSquare instanceof Trainstation) {
+        if (currentSquare instanceof Property) {
+            Property currentProperty = (Property) currentSquare;
+            if (currentProperty.getOwner() == null) {
                 System.out.println("Would you like to purchase the property " + currentSquare + " Yes/No");
                 String answer = input.nextLine();
                 if (answer.equals("Yes")) {
-                    buy((Property) currentSquare);
-                    System.out.println("Your properties " + properties);
+                    Player currentPlayer = players.get(currentPlayerIndex);
+                    buy(currentProperty, currentPlayer);
+                    System.out.println("current owner "+ currentProperty.getOwner().getName());
                 }
+            } else if (!currentProperty.getOwner().equals(players.get(currentPlayerIndex))) {
+                int rent = currentProperty.getRent();
+                System.out.println("You owe $" + rent + " in rent to " + currentProperty.getOwner().getName());
+                Player currentPlayer = players.get(currentPlayerIndex);
+                currentPlayer.addMoney(-rent);
+                currentProperty.getOwner().addMoney(rent);
             }
-            else if (currentSquare instanceof TaxOffice) {
-                System.out.println(currentSquare + " PRESS ENTER TO PAY");
-                input.nextLine();
-                payTax((TaxOffice) currentSquare);
+        } else if (currentSquare instanceof TaxOffice) {
+            System.out.println(currentSquare + " PRESS ENTER TO PAY");
+            input.nextLine();
+            payTax((TaxOffice) currentSquare);
+        }
+        if (currentSquare instanceof Trainstation) {
+            Property currentStation = (Property) currentSquare;
+            if (currentStation.getOwner() == null) {
+                System.out.println("Would you like to purchase the property " + currentSquare + " Yes/No");
+                String answer = input.nextLine();
+                if (answer.equals("Yes")) {
+                    Player currentPlayer = players.get(currentPlayerIndex);
+                    buy(currentStation, currentPlayer);
+                    System.out.println("current owner "+ currentStation.getOwner().getName());
+                }
+            } else if (!currentStation.getOwner().equals(players.get(currentPlayerIndex))) {
+                int rent = 10*roll;
+                System.out.println("Your ticket price is " + rent + "$" + " Please pay"+currentStation.getOwner().getName());
+                Player currentPlayer = players.get(currentPlayerIndex);
+                currentPlayer.addMoney(-rent);
+                currentStation.getOwner().addMoney(rent);
             }
-
-            System.out.println("Your balance is " + getMoney()+"$");
         }
 
-    public void buy(Property property) {
+            System.out.println("Your balance is " + getMoney()+"$");
+//            System.out.println("Your properties " + properties);
+        return false;
+    }
+    /**
+     * Buys the specified property and adds it to the player's list of properties.
+     *
+     * @param property the property to buy
+     */
+    public void buy(Property property, Player owner) {
         if (property instanceof Trainstation) {
             addMoney(-((Trainstation) property).getPrice());
             properties.add((Trainstation) property);
@@ -91,8 +189,13 @@ public class Player {
             addMoney(-((Property) property).getPrice());
             properties.add((Property) property);
         }
+        property.setOwner(owner);
     }
-
+    /**
+     * Pays the tax owed to the specified TaxOffice.
+     *
+     * @param taxOffice the TaxOffice to pay
+     */
     public void payTax(TaxOffice taxOffice){
         if(taxOffice instanceof TaxOffice){
             addMoney(-((TaxOffice) taxOffice).getTaxAmount());

@@ -35,12 +35,12 @@ public final class Application {
         logger.info("Application closing");
         Scanner input = new Scanner(System.in);
         Players play = new Players();
-        Player player = new Player();
+        Monopoly mono = new Monopoly();
         Board board = new Board();
-        Monopoly mon = new Monopoly();
+
 
 //        System.out.print(list);
-        System.out.println(mon.playerTurn());
+        System.out.println(mono.playerTurn(board));
 //
 //        Square square1 = board.createSquare(4);
 //        System.out.println(square1.getName());

@@ -3,12 +3,24 @@ package com.cm6123.monopoly.game;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * The Players class is responsible for creating and managing the list of players in the game.
+ */
 public class Players {
-
-    private int amountPlaying=0;
-
+    /**
+     * The number of players that will be playing the game.
+     */
+    private int amountPlaying = 0;
+    /**
+     * The list of player names.
+     */
     private final ArrayList<String> players = new ArrayList<String>();
 
+    /**
+     * Prompts the user to input the amount of players playing the game.
+     *
+     * @return the number of players playing the game.
+     */
     public int getAmountPlaying(){
         Scanner input = new Scanner(System.in);
         System.out.println("How many people are playing? [BETWEEN 2 - 10] ");
@@ -16,7 +28,11 @@ public class Players {
         amountPlaying = amount;
         return amount;
     }
-
+    /**
+     * Creates a list of players based on the number of players entered by the user.
+     *
+     * @param amountPlaying the number of players playing the game.
+     */
     public void createPlayers(int amountPlaying){
         for(int i = 1; i <= amountPlaying; i++) {
             Scanner input = new Scanner(System.in);
@@ -26,8 +42,12 @@ public class Players {
             players.add(name);
 //            System.out.println(players);
         }
-
     }
+    /**
+     * Returns the list of players.
+     *
+     * @return the list of players.
+     */
     public ArrayList<String> getPlayers() {
         return players;
     }

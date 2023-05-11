@@ -17,7 +17,7 @@ public class PlayerTest {
     public void testMove() {
         Player player = new Player();
         int startingPosition = player.getCurrentPosition();
-        player.move(0); // assuming player 0 is making the move
+        player.move(0, new Board()); // assuming player 0 is making the move
         assertTrue(player.getCurrentPosition() > startingPosition);
     }
 
@@ -32,7 +32,8 @@ public class PlayerTest {
 
     @Test
     public void testGetName() {
-        Player player = new Player("Test Player", 0);
+        Board board = new Board();
+        Player player = new Player("Test Player", 0, board);
         assertEquals("Test Player", player.getName());
     }
 
@@ -52,7 +53,7 @@ public class PlayerTest {
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));
         // call the method being tested
-        testObject.move(currentPlayerIndex);
+        testObject.move(currentPlayerIndex, new Board());
         // get the actual output
         String actualOutput = outContent.toString().trim();
         // verify the expected and actual output

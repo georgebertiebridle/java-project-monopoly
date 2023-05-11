@@ -1,65 +1,91 @@
 package com.cm6123.monopoly.game;
 
+import com.cm6123.monopoly.dice.Dice;
+
+/**
+ * The Board class represents the game board for the Monopoly game.
+ * It creates a board of 16 squares and assigns them to the corresponding position on the board.
+ * It provides methods to get the number of squares, the square at a given position, the name of the board,
+ * and the current square of the player.
+ * It also contains a method to create a square at a given position on the board.
+ */
 public class Board {
     /**
-     * The number of squares on the board.
+     * An array of Squares that make up the board.
      */
     private Square[] board = new Square[16];
+    /**
+     * An instance of Player.
+     */
     private Player playerObj = new Player();
+    /**
+     * The tax amount calculated as 10% of the player's money.
+     */
     private int tax = (int) (0.1*playerObj.getMoney());
+    /**
+     * The name of the board.
+     */
     private String name;
     /**
-     * The players position on the board.
+     * The current position of the player.
      */
     protected int playerPosition = playerObj.getCurrentPosition();
-
     /**
-     * Construct a board with the given number of squares.
+     * Creates a new instance of Board with a default configuration.
      */
-
     public Board(){
-
         for(int i = 0;i< 16;i++){
             board[i] = createSquare(i);
             board[i].index = i;
         }
     }
     /**
-     * Get the square with the players position.
+     * Returns the number of squares on the board.
      *
-     * @param position the players position.
-     * @return the position of the player on the board.
+     * @return the number of squares on the board
+     */
+    public int getNumSquares() {
+        int numSquares = board.length;
+        return numSquares;
+    }
+    /**
+     * Returns the Square object at the specified position on the board.
+     *
+     * @param position the position of the Square on the board
+     * @return the Square object at the specified position
      */
     public Square getSquareAt(int position){
         this.playerPosition = position;
         return board[position];
     }
-
+    /**
+     * Returns the name of the board.
+     *
+     * @return the name of the board
+     */
     public String getName(){
         return name;
     }
-
     /**
-     * Get the current square of the players position.
+     * Returns the Square object at the current position of the player.
      *
-     * @param playerPosition the players position.
-     * @return the position of the player.
+     * @param playerPosition the current position of the player
+     * @return the Square object at the current position of the player
      */
     public Square getCurrentSquare(Player playerPosition){
         return getSquareAt(playerPosition.getCurrentPosition());
     }
-
     /**
-     * Create the squares for the board.
+     * Creates a new Square object based on the player's position on the board.
      *
-     * @param playerPosition the players position.
-     * @return Square/Poperty/Trainstation of the board.
+     * @param playerPosition the position of the player on the board
+     * @return a new Square object based on the player's position on the board
      */
     public Square createSquare(int playerPosition) {
         switch (playerPosition) {
 
             case 0:
-                return new Square("HOME");
+                return new Square("GO");
             case 1:
                 return new Square("a ROAD");
             case 2:
@@ -79,7 +105,7 @@ public class Board {
             case 9:
                 return new Square("a ROAD");
             case 10:
-                return new TaxOffice("Tax Office", 10,1*tax);
+                return new TaxOffice("Tax Office", 10,tax);
             case 11:
                 return new Trainstation("Waterloo", 150, 10);
             case 12:
