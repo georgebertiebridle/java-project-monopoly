@@ -101,7 +101,7 @@ public class Player {
      */
     public int diceRoll() {
         Dice dice = new Dice(6);
-        return dice.roll();
+        return dice.roll() + dice.roll();
     }
     /**
      * Rolls the dice and moves the player's position on the board.
@@ -142,7 +142,7 @@ public class Player {
                 }
             } else if (!currentProperty.getOwner().equals(players.get(currentPlayerIndex))) {
                 int rent = currentProperty.getRent();
-                System.out.println("You owe $" + rent + " in rent to " + currentProperty.getOwner().getName());
+                System.out.println("You owe " + rent + "$ to " + currentProperty.getOwner().getName());
                 Player currentPlayer = players.get(currentPlayerIndex);
                 currentPlayer.addMoney(-rent);
                 currentProperty.getOwner().addMoney(rent);
@@ -155,7 +155,6 @@ public class Player {
         if (currentSquare instanceof Trainstation) {
             Property currentStation = (Property) currentSquare;
             if (currentStation.getOwner() == null) {
-                System.out.println("Would you like to purchase the property " + currentSquare + " Yes/No");
                 String answer = input.nextLine();
                 if (answer.equals("Yes")) {
                     Player currentPlayer = players.get(currentPlayerIndex);
@@ -164,7 +163,7 @@ public class Player {
                 }
             } else if (!currentStation.getOwner().equals(players.get(currentPlayerIndex))) {
                 int rent = 10*roll;
-                System.out.println("Your ticket price is " + rent + "$" + " Please pay"+currentStation.getOwner().getName());
+                System.out.println("Your ticket price is " + rent + "$" + ", please pay "+currentStation.getOwner().getName());
                 Player currentPlayer = players.get(currentPlayerIndex);
                 currentPlayer.addMoney(-rent);
                 currentStation.getOwner().addMoney(rent);

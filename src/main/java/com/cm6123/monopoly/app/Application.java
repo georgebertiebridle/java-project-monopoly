@@ -33,8 +33,6 @@ public final class Application {
         System.out.println("Hello. Welcome to George's Monopoly.");
 
         logger.info("Application closing");
-        Scanner input = new Scanner(System.in);
-        Players play = new Players();
         Monopoly mono = new Monopoly();
         Board board = new Board();
 
