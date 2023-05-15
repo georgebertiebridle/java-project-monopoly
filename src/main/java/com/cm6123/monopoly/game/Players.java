@@ -1,6 +1,7 @@
 package com.cm6123.monopoly.game;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -21,13 +22,30 @@ public class Players {
      *
      * @return the number of players playing the game.
      */
-    public int getAmountPlaying(){
+    public int getAmountPlaying() {
         Scanner input = new Scanner(System.in);
-        System.out.println("How many people are playing? [BETWEEN 2 - 10] ");
-        int amount = input.nextInt();
+        int amount = 0;
+        boolean validInput = false;
+        while (!validInput) {
+            try {
+                System.out.println("How many people are playing? [BETWEEN 2 - 10] ");
+                amount = input.nextInt();
+                if (amount >= 2 && amount <= 10) {
+                    validInput = true;
+                } else {
+                    throw new IllegalArgumentException("Invalid number of players. Please enter a number between 2 and 10.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input. Please enter a number between 2 and 10.");
+                input.nextLine(); // clear scanner buffer
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
         amountPlaying = amount;
         return amount;
     }
+
     /**
      * Creates a list of players based on the number of players entered by the user.
      *

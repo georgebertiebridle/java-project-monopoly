@@ -16,7 +16,7 @@ public class Trainstation extends Property {
     /**
      * The name of the train station.
      */
-    private String name;
+    private final String name;
     /**
      * Creates a new Trainstation object with the specified name, purchase price, and rent cost.
      *

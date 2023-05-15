@@ -23,7 +23,7 @@ public class Player {
     /**
      * The list of player names.
      */
-    protected ArrayList<String> playersList = playersObj.getPlayers();
+    private ArrayList<String> playersList = playersObj.getPlayers();
     /**
      * The list of properties owned by the player.
      */

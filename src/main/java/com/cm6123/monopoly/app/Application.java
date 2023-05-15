@@ -1,12 +1,10 @@
 package com.cm6123.monopoly.app;
 
-import com.cm6123.monopoly.game.*;
+import com.cm6123.monopoly.game.Monopoly;
+import com.cm6123.monopoly.game.Board;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.util.ArrayList;
-import java.util.Scanner;
 
 
 public final class Application {

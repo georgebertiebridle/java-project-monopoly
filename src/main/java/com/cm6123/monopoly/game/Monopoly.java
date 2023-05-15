@@ -37,7 +37,7 @@ public class Monopoly {
         int currentPlayerIndex = 0;
         boolean stopPlaying = false;
 
-        while (!stopPlaying) {
+        while (!stopPlaying && players.size() > 1) { // Check if there are at least two players remaining
             Player currentPlayer = players.get(currentPlayerIndex);
 
             System.out.println(currentPlayer.getName() + " press ENTER to roll the dice...");
@@ -45,12 +45,21 @@ public class Monopoly {
 
             currentPlayer.move(currentPlayerIndex, board, players);
 
-            System.out.println("Press Enter to continue or type 'stop playing' to end the game...");
-            String inputString = input.nextLine();
-            if (inputString.equals("stop playing")) {
-                stopPlaying = true;
+            if (currentPlayer.getMoney() < 0) { // Check if the player's balance falls below zero
+                System.out.println(currentPlayer.getName() + " is bankrupt and out of the game.");
+                players.remove(currentPlayer); // Remove the player from the list
+                if (players.size() == 1) {
+                    System.out.println(players.get(0).getName() + " is the winner!");
+                    stopPlaying = true; // End the game if there's only one player remaining
+                }
             } else {
-                currentPlayerIndex = (currentPlayerIndex + 1) % players.size(); // Update current player index
+                System.out.println("Press Enter to continue or type 'stop playing' to end the game...");
+                String inputString = input.nextLine();
+                if (inputString.equals("stop playing")) {
+                    stopPlaying = true;
+                } else {
+                    currentPlayerIndex = (currentPlayerIndex + 1) % players.size(); // Update current player index
+                }
             }
         }
         return ("Balance " + player.getMoney());

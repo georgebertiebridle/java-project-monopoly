@@ -1,7 +1,5 @@
 package com.cm6123.monopoly.game;
 
-import com.cm6123.monopoly.dice.Dice;
-
 /**
  * The Board class represents the game board for the Monopoly game.
  * It creates a board of 16 squares and assigns them to the corresponding position on the board.
@@ -38,6 +36,9 @@ public class Board {
             board[i] = createSquare(i);
             board[i].index = i;
         }
+    }
+    public int getPlayerPosition(){
+        return playerPosition;
     }
     /**
      * Returns the number of squares on the board.
