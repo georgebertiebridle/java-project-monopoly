@@ -34,12 +34,8 @@ public final class Application {
         Monopoly mono = new Monopoly();
         Board board = new Board();
 
-
-//        System.out.print(list);
         System.out.println(mono.playerTurn(board));
-//
-//        Square square1 = board.createSquare(4);
-//        System.out.println(square1.getName());
+
 
     }
 }

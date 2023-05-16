@@ -58,15 +58,4 @@ class BoardChecks{
         assertEquals(currentSquare.getName(), "Leicester Square");
     }
 
-//    @Test
-//    void testGetTax(){
-//        ArrayList<Player> players = new ArrayList<>();
-//        Player player = new Player("John", 0, new Board());
-//        players.add(player);
-//        player.setCurrentPosition(10);
-//        player.payTax((TaxOffice) board.getCurrentSquare(player));
-//        assertEquals("900", player.getMoney());
-//
-//    }
-
 }
