@@ -6,9 +6,9 @@ package com.cm6123.monopoly.game;
 public class Property extends Square {
     /** The purchase price of the property. */
     private final int price;
-
     /** The rent amount for the property. */
     private final int rent;
+    /** The owner of the property. */
     private Player owner;
     /**
      * Creates a new Property with the specified name, purchase price, and rent amount.
@@ -17,7 +17,7 @@ public class Property extends Square {
      * @param price The purchase price of the property.
      * @param rent The rent amount for the property.
      */
-    public Property(String name, int price, int rent) {
+    public Property(final String name, final int price, final int rent) {
         super(name);
         this.price = price;
         this.rent = rent;
@@ -46,10 +46,20 @@ public class Property extends Square {
     public String getName(){
         return name;
     }
+    /**
+     * Returns the owner of the property.
+     *
+     * @return the owner of the property.
+     */
     public Player getOwner() {
         return owner;
     }
-    public void setOwner(Player owner) {
+    /**
+     * Sets the owner of this property to the specified player.
+     *
+     * @param owner the player who will become the new owner of this property
+     */
+    public void setOwner(final Player owner) {
         this.owner = owner;
     }
     /**

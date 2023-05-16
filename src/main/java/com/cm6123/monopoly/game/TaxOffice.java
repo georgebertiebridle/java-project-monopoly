@@ -27,7 +27,7 @@ public class TaxOffice extends Square {
      * @param taxFee   the tax fee percentage of the player's total money
      * @param taxAmount the tax amount to be paid by the player
      */
-    public TaxOffice(String name, int taxFee, int taxAmount) {
+    public TaxOffice(final String name, final int taxFee, final int taxAmount) {
         super(name);
         this.taxFee = taxFee;
         this.taxAmount = taxAmount;
@@ -72,13 +72,14 @@ public class TaxOffice extends Square {
      */
     @Override
     public String toString() {
-        return name +
-                ": TaxFee="
+        return name
+                + ": TaxFee="
                 +taxFee
                 +"%"
                 +","
                 + " Please Pay "
-                + taxAmount+"$";
+                + taxAmount
+                +"$";
     }
 }
 

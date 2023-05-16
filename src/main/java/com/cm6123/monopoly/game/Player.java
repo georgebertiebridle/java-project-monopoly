@@ -5,8 +5,6 @@ import com.cm6123.monopoly.dice.Dice;
 import java.util.*;
 import java.util.Scanner;
 
-import static javax.swing.UIManager.get;
-
 public class Player {
     /**
      * The current position of the player on the board.
@@ -46,12 +44,12 @@ public class Player {
      * Constructs a new Player object with the specified name, starting position, and game board.
      *
      * @param name the name of the player
-     * @param playerPosition the starting position of the player on the board
+     * @param currentPosition the starting position of the player on the board
      * @param board the game board
      */
-    public Player(String name, int playerPostition, Board board){
+    public Player(final String name, final int currentPosition, final Board board){
         this.name = name;
-        this.currentPosition = playerPostition;
+        this.currentPosition = currentPosition;
         this.board = board;
     }
     /**
@@ -67,7 +65,7 @@ public class Player {
      *
      * @param amount the amount of money to add (can be negative to subtract money)
      */
-    public void addMoney(int amount) {
+    public void addMoney(final int amount) {
         this.money += amount;
     }
     /**
@@ -83,7 +81,7 @@ public class Player {
      *
      * @param currentPosition the position to set for this player
      */
-    public void setCurrentPosition(int currentPosition) {
+    public void setCurrentPosition(final int currentPosition) {
         this.currentPosition = currentPosition;
     }
     /**
@@ -104,16 +102,19 @@ public class Player {
         return dice.roll() + dice.roll();
     }
     /**
-     * Rolls the dice and moves the player's position on the board.
-     * If the player passes or lands on the last square of the board, they collect $200.
-     * If the current square is a Property or Trainstation, the player is prompted to purchase it.
-     * If the current square is a TaxOffice, the player pays the tax.
+     * Moves the player's token a number of spaces equal to the result of a dice roll.
+     * If the player lands on a property, they will be given the option to purchase it.
+     * If the property is already owned, they will have to pay rent to the owner.
+     * If the player lands on a train station, they will be given the option to purchase a ticket.
+     * If the train station is already owned, they will have to pay the owner the ticket price.
+     * If the player lands on a tax office, they will have to pay the tax amount.
      *
-     * @param currentPlayerIndex the index of the current player in the players list
-     * @param board              the game board
-     * @return false if the player is unable to move (e.g., bankrupt), true otherwise
+     * @param currentPlayerIndex the index of the current player in the players ArrayList
+     * @param board the board object representing the game board
+     * @param players the ArrayList of all players in the game
+     * @return false
      */
-    public boolean move(int currentPlayerIndex, Board board, ArrayList<Player> players) {
+    public boolean move(final int currentPlayerIndex, final Board board, final ArrayList<Player> players) {
         int roll = diceRoll();
         int newPosition = currentPosition += roll;
         System.out.println("You rolled a " + roll);
@@ -176,15 +177,16 @@ public class Player {
     }
     /**
      * Buys the specified property and adds it to the player's list of properties.
+     * Adds an owner tot the property
      *
      * @param property the property to buy
+     * @param owner the new owner of the property
      */
-    public void buy(Property property, Player owner) {
+    public void buy(final Property property, final Player owner) {
         if (property instanceof Trainstation) {
             addMoney(-((Trainstation) property).getPrice());
             properties.add((Trainstation) property);
-        }
-        else if(property instanceof Property){
+        } else if(property instanceof Property){
             addMoney(-((Property) property).getPrice());
             properties.add((Property) property);
         }
@@ -195,7 +197,7 @@ public class Player {
      *
      * @param taxOffice the TaxOffice to pay
      */
-    public void payTax(TaxOffice taxOffice){
+    public void payTax(final TaxOffice taxOffice){
         if(taxOffice instanceof TaxOffice){
             addMoney(-((TaxOffice) taxOffice).getTaxAmount());
         }

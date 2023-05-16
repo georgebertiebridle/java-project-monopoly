@@ -16,11 +16,11 @@ public class Players {
      * The list of player names.
      */
     private final ArrayList<String> players = new ArrayList<String>();
-
     /**
-     * Prompts the user to input the amount of players playing the game.
+     * Prompts the user to enter the number of players and validates the input.
+     * The number of players must be between 2 and 10.
      *
-     * @return the number of players playing the game.
+     * @return the number of players entered by the user
      */
     public int getAmountPlaying() {
         Scanner input = new Scanner(System.in);
@@ -51,7 +51,7 @@ public class Players {
      *
      * @param amountPlaying the number of players playing the game.
      */
-    public void createPlayers(int amountPlaying){
+    public void createPlayers(final int amountPlaying){
         for(int i = 1; i <= amountPlaying; i++) {
             Scanner input = new Scanner(System.in);
             System.out.println("\nPlayer " + i + ", please state your name: ");

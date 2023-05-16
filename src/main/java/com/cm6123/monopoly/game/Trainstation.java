@@ -8,15 +8,15 @@ public class Trainstation extends Property {
     /**
      * The purchase price of the train station.
      */
-    private final int price;
+    private int price;
     /**
      * The rent charged when a player lands on the train station.
      */
-    private final int rent;
+    private int rent;
     /**
      * The name of the train station.
      */
-    private final String name;
+    private String name;
     /**
      * Creates a new Trainstation object with the specified name, purchase price, and rent cost.
      *
@@ -24,7 +24,7 @@ public class Trainstation extends Property {
      * @param price The purchase price of the train station.
      * @param rent The rent cost of the train station.
      */
-    public Trainstation(String name, int price, int rent) {
+    public Trainstation(final String name, final int price, final int rent) {
         super(name, price, rent);
         this.name = name;
         this.rent = rent;

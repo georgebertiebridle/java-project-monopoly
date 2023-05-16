@@ -5,7 +5,6 @@ package com.cm6123.monopoly.game;
  *Each square has a name and an index.
  */
 public class Square {
-
     /**
      *The name of the square.
      */

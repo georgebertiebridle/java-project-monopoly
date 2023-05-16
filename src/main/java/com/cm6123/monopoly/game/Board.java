@@ -37,6 +37,11 @@ public class Board {
             board[i].index = i;
         }
     }
+    /**
+     * Returns the position of the player on the board.
+     *
+     * @return an integer representing the player's position on the board.
+     */
     public int getPlayerPosition(){
         return playerPosition;
     }
@@ -55,7 +60,7 @@ public class Board {
      * @param position the position of the Square on the board
      * @return the Square object at the specified position
      */
-    public Square getSquareAt(int position){
+    public Square getSquareAt(final int position){
         this.playerPosition = position;
         return board[position];
     }
@@ -73,7 +78,7 @@ public class Board {
      * @param playerPosition the current position of the player
      * @return the Square object at the current position of the player
      */
-    public Square getCurrentSquare(Player playerPosition){
+    public Square getCurrentSquare(final Player playerPosition){
         return getSquareAt(playerPosition.getCurrentPosition());
     }
     /**
@@ -82,7 +87,7 @@ public class Board {
      * @param playerPosition the position of the player on the board
      * @return a new Square object based on the player's position on the board
      */
-    public Square createSquare(int playerPosition) {
+    public Square createSquare(final int playerPosition) {
         switch (playerPosition) {
 
             case 0:

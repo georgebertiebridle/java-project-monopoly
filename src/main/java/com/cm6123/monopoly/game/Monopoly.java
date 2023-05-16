@@ -2,23 +2,23 @@ package com.cm6123.monopoly.game;
 
 import java.util.ArrayList;
 import java.util.Scanner;
-
 /**
- * This class represents the main game controller for the Monopoly game. It allows players to take turns rolling the
- * dice, moving their pieces on the game board, and making various actions based on the squares they land on.
-*/
+ * The Monopoly class represents the game itself. It contains the main method, as well as methods for
+ * initializing the game, starting a new turn, and determining the winner.
+ */
 public class Monopoly {
     /**
-     * This creates a new instance of the Player class to represent the player of the Monopoly game.
+     * The player field represents the current player.
      */
     Player player = new Player();
     /**
-     * This method represents a single turn for the current player. It creates the necessary game objects, loops through
-     * each player, and calls the "move" method on each one. The loop continues until the user decides to stop playing.
+     * This method represents a player's turn in the game. It takes a Board object as a parameter, which
+     * represents the game board.
      *
-     * @return a String representing the player's balance at the end of the game.
+     * @param board The game board
+     * @return A string representing the player's final balance
      */
-    public String playerTurn(Board board){
+    public String playerTurn(final Board board){
 //        Board board = new Board();
         Players playersObj = new Players();
         int amountPlaying = playersObj.getAmountPlaying();
