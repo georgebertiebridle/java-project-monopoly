@@ -68,9 +68,4 @@ public class Players {
     public ArrayList<String> getPlayers() {
         return players;
     }
-
-    public static void main(String[] args) {
-        Players play = new Players();
-        play.createPlayers(2);
-    }
 }

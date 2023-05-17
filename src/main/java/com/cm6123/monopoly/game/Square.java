@@ -17,7 +17,7 @@ public class Square {
      *Constructs a new Square object with the specified name.
      *@param name the name of the square
      */
-    public Square(String name) {
+    public Square(final String name) {
         this.name = name;
     }
     /**

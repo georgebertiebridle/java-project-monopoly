@@ -19,7 +19,7 @@ public class Monopoly {
      * @param players The list of people playing
      * @return A string representing the player's final balance
      */
-    public String playerTurn(final Board board, ArrayList<Player> players){
+    public String playerTurn(final Board board, final ArrayList<Player> players){
         // Loop through the players and call move for each one
         Scanner input = new Scanner(System.in);
         int currentPlayerIndex = 0;
