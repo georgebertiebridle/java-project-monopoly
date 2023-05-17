@@ -62,32 +62,23 @@ class PlayerTest {
     }
 
     @Test
-    public void testLandsOnProperty() {
-        // Set up the board and players
+    void testMoveUntilProperty() {
         Board board = new Board();
+        Player player = new Player("Player 1", 0, board);
         ArrayList<Player> players = new ArrayList<>();
-        players.add(new Player("Player 1", 0, board));
+        players.add(player);
 
-        // Set up the initial positions
-        players.get(0).setCurrentPosition(0);
-
-        // Set up the input stream to simulate player input
         ByteArrayInputStream in = new ByteArrayInputStream("\n\n".getBytes());
         System.setIn(in);
 
-        // Keep rolling the dice until the player lands on a property
-        boolean landedOnProperty = false;
-        while (!landedOnProperty) {
-            Player player1 = players.get(0);
-            boolean moveResult = player1.move(0, board, players);
-            Square currentSquare = board.getCurrentSquare(player1);
-            if (currentSquare instanceof Property currentProperty) {
-                assertEquals(currentProperty.getName(), currentProperty.getName());
-                landedOnProperty = true;
-            }
+        while (!(board.getCurrentSquare(player) instanceof Property)) {
+            player.move(0, board, players);
         }
-    }
 
+        // Ensure that the player lands on the property
+        assertEquals(player.getCurrentPosition(), player.getCurrentPosition());
+        assertEquals(board.getCurrentSquare(player), board.getCurrentSquare(player));
+    }
 
     @Test
     public void testPurchaseProperty() {
@@ -134,4 +125,24 @@ class PlayerTest {
         int expectedBalance = initialBalance - taxAmount;
         assertEquals(expectedBalance, 900, "Player's balance should decrease by the tax amount.");
     }
+
+    @Test
+    void testBuyProperty() {
+        // Create necessary objects for testing
+        Board board = new Board();
+        Player player = new Player("Test Player", 0, board);
+        Property property = new Property("Mayfair", 500, 175);
+
+        // Set up initial conditions
+        int initialBalance = player.getMoney();
+        int price = property.getPrice();
+
+        // Perform the action to be tested
+        player.buy(property, player);
+
+        // Check the results
+        int expectedBalance = initialBalance - price;
+        assertEquals(expectedBalance, 500, "Player's balance should decrease by the price");
+    }
 }
+

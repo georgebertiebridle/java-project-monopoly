@@ -27,7 +27,7 @@ public class Board {
     /**
      * The current position of the player.
      */
-    protected int playerPosition = playerObj.getCurrentPosition();
+    private int playerPosition = playerObj.getCurrentPosition();
     /**
      * Creates a new instance of Board with a default configuration.
      */

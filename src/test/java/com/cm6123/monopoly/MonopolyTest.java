@@ -38,11 +38,14 @@ public class MonopolyTest {
         Player player2 = new Player("Player 2", 0, board);
         ArrayList<Player> players = new ArrayList<>(Arrays.asList(player1, player2));
 
-        // Mock user input to proceed after each dice roll
+//        given the game has started
+
+//        dummy data for the input when promted if they want to stop playing
         ByteArrayInputStream in = new ByteArrayInputStream("\nstop playing\n".getBytes());
         System.setIn(in);
 
-        // Create a custom player that always returns true from the move method
+//        when the player has rolled the dice
+
         Player customPlayer = new Player(player1.getName(), player1.getMoney(), board) {
             @Override
             public boolean move(int currentPlayerIndex, Board board, ArrayList<Player> players) {
@@ -53,9 +56,10 @@ public class MonopolyTest {
                 return true;
             }
         };
-
         // Replace the original player with the custom player
         players.set(0, customPlayer);
+
+//        then the game will prompt the player if they want to stop playing
 
         Monopoly game = new Monopoly();
         String result = game.playerTurn(board, players);
