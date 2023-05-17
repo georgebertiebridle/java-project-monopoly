@@ -42,24 +42,24 @@ class PlayerTest {
         assertTrue(diceRoll >= 2 && diceRoll <= 12);
     }
 
-@Test
-void testMovePassesGo() {
-    ArrayList<Player> players = new ArrayList<>();
-    player = new Player("John", 0, new Board());
-    players.add(player);
-    player.setCurrentPosition(15);
+    @Test
+    void testMovePassesGo() {
+        ArrayList<Player> players = new ArrayList<>();
+        player = new Player("John", 0, new Board());
+        players.add(player);
+        player.setCurrentPosition(15);
 
-    ByteArrayInputStream in = new ByteArrayInputStream("\n\n".getBytes());
-    System.setIn(in);
+        ByteArrayInputStream in = new ByteArrayInputStream("\n\n".getBytes());
+        System.setIn(in);
 
-    assertDoesNotThrow(() -> {
-        player.move(0, new Board(), players);
-    });
+        assertDoesNotThrow(() -> {
+            player.move(0, new Board(), players);
+        });
 
-    int expectedBalance = (player.getCurrentPosition() == 10) ? 1100 : 1200;
-    assertEquals(expectedBalance, player.getMoney());
-    System.out.println(player.getCurrentPosition());
-}
+        int expectedBalance = (player.getCurrentPosition() == 10) ? 1100 : 1200;
+        assertEquals(expectedBalance, player.getMoney());
+        System.out.println(player.getCurrentPosition());
+    }
 
     @Test
     public void testLandsOnProperty() {
