@@ -3,8 +3,11 @@ package com.cm6123.monopoly.app;
 import com.cm6123.monopoly.game.Monopoly;
 import com.cm6123.monopoly.game.Board;
 
+import com.cm6123.monopoly.game.Players;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.io.PrintStream;
 
 
 public final class Application {
@@ -31,7 +34,8 @@ public final class Application {
         System.out.println("Hello. Welcome to George's Monopoly.");
 
         logger.info("Application closing");
-        Monopoly mono = new Monopoly();
+        Players players = new Players();
+        Monopoly mono = new Monopoly(players);
         Board board = new Board();
 
         System.out.println(mono.playerTurn(board));

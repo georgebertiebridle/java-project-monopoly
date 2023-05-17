@@ -1,72 +1,78 @@
 package com.cm6123.monopoly;
 
-import com.cm6123.monopoly.game.*;
-
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+import com.cm6123.monopoly.game.Board;
+import com.cm6123.monopoly.game.Monopoly;
+import com.cm6123.monopoly.game.Player;
+import com.cm6123.monopoly.game.Players;
 import org.junit.jupiter.api.Test;
+import org.mockito.stubbing.OngoingStubbing;
 
 import java.io.ByteArrayInputStream;
-import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Scanner;
 
-import org.junit.jupiter.api.Assertions;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+import static org.mockito.internal.verification.VerificationModeFactory.times;
 
 public class MonopolyTest {
 
     @Test
-    void testPlayerTurn_OnePlayerRemaining() {
+    public void testPlayerCreation() {
+        // Set the input for testing
+        String input = "Player1\nPlayer2\nPlayer3\n";
+        ByteArrayInputStream inputStream = new ByteArrayInputStream(input.getBytes());
+        System.setIn(inputStream);
+
+        // Create a mock Board object for testing
         Board board = new Board();
-        Monopoly game = new Monopoly();
 
-        // Set up players
+        // Create a Players object and invoke createPlayers method
         Players playersObj = new Players();
-        playersObj.createPlayers(2);
-        ArrayList<String> playersList = playersObj.getPlayers();
+        playersObj.createPlayers(3);
 
-        // Set up initial player state
-        Player player = new Player(playersList.get(0), 0, board);
-        player.getMoney();
-        ArrayList<Player> players = new ArrayList<>();
-        players.add(player);
-
-        // Mock user input for the turn
-        ByteArrayInputStream in = new ByteArrayInputStream("George\n\n".getBytes());
-        System.setIn(in);
-
-        // Simulate player's turn
-        String result = game.playerTurn(board);
-
-        // Assert the expected outcome
-        assertEquals("Balance 1000", result);
-        assertEquals(1000, player.getMoney());
+        // Get the players from the Players object
+        ArrayList<String> players = playersObj.getPlayers();
+        System.out.println(players);
+        // Perform assertions to verify player creation
+        assertEquals(3, players.size());
+        assertTrue(players.contains("Player1"));
+        assertTrue(players.contains("Player2"));
+        assertTrue(players.contains("Player3"));
     }
-}
-//    @Test
-//    public void testPlayerTurn() {
-//        // Test case where player chooses to stop playing
-//        Board board = new Board();
-//        Monopoly game = new Monopoly();
-//
-//        // Test case where two players play a full round each
-//        board = new Board();
-//        game = new Monopoly();
-//        String expectedResult = "Balance 1000";
-//        ByteArrayInputStream in = new ByteArrayInputStream("2\nplayer1\nplayer2\n\n\n".getBytes()); // simulate input for two players
-//        System.setIn(in);
-//        assertEquals(expectedResult, game.playerTurn(board));
-//
-//        // Test case where three players play one round each, with one player choosing to stop playing
-//        board = new Board();
-//        game = new Monopoly();
-//        expectedResult = "Balance 1000";
-//        in = new ByteArrayInputStream("3\nplayer1\nplayer2\nplayer3\n\nstop playing\n\n\n".getBytes()); // simulate input for three players
-//        System.setIn(in);
-//        assertEquals(expectedResult, game.playerTurn(board));
-//    }
-//}
+    @Test
+    public void testPlayerTurnForTwoPlayers() {
+        // Create mock objects
+        Board board = mock(Board.class);
+        Players playersObj = mock(Players.class);
 
+        // Set up mock behavior
+        when(playersObj.getAmountPlaying()).thenReturn(2);
+        when(playersObj.getPlayers()).thenReturn(new ArrayList<>(List.of("Player 1", "Player 2")));
+
+        // Create Monopoly instance with mock playersObj
+        Monopoly monopoly = new Monopoly(playersObj);
+
+        // Simulate user input using a mock Scanner object
+        String input = "stop playing";
+        ByteArrayInputStream inputStream = new ByteArrayInputStream(input.getBytes());
+        Scanner mockScanner = new Scanner(inputStream);
+
+        // Set the mock Scanner as the System.in
+        System.setIn(inputStream);
+
+        // Call playerTurn method
+        String result = monopoly.playerTurn(board);
+
+        // Verify the behavior and assertions
+        verify(playersObj).createPlayers(2);
+        verify(board, times(2)); // Verify board method calls
+
+        // Assert expected result
+        assertEquals("Balance 0", result);
+    }
+ }
 
 

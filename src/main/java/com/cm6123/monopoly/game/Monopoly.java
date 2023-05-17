@@ -11,6 +11,11 @@ public class Monopoly {
      * The player field represents the current player.
      */
     Player player = new Player();
+    Players playersObj = new Players();
+    public Monopoly(Players playersObj) {
+        this.playersObj = playersObj;
+    }
+
     /**
      * This method represents a player's turn in the game. It takes a Board object as a parameter, which
      * represents the game board.
@@ -20,7 +25,6 @@ public class Monopoly {
      */
     public String playerTurn(final Board board){
 //        Board board = new Board();
-        Players playersObj = new Players();
         int amountPlaying = playersObj.getAmountPlaying();
         playersObj.createPlayers(amountPlaying);
         ArrayList<String> playersList = playersObj.getPlayers();

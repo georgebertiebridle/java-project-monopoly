@@ -22,8 +22,18 @@ class PlayerTest {
 
     @Test
     void testAddMoney() {
-        player.addMoney(200);
-        assertEquals(1200, player.getMoney());
+        Player player = new Player();
+        player.addMoney(100);
+        assertEquals(1100, player.getMoney());
+
+        player.addMoney(-50);
+        assertEquals(1050, player.getMoney());
+    }
+
+    @Test
+    void testGetCurrentPosition() {
+        Player player = new Player("John", 3, new Board());
+        assertEquals(3, player.getCurrentPosition());
     }
 
     @Test

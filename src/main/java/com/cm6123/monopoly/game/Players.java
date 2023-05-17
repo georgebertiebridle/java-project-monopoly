@@ -51,16 +51,15 @@ public class Players {
      *
      * @param amountPlaying the number of players playing the game.
      */
-    public void createPlayers(final int amountPlaying){
-        for(int i = 1; i <= amountPlaying; i++) {
-            Scanner input = new Scanner(System.in);
+    public void createPlayers(final int amountPlaying) {
+        Scanner input = new Scanner(System.in);
+        for (int i = 1; i <= amountPlaying; i++) {
             System.out.println("\nPlayer " + i + ", please state your name: ");
-            String name =input.next();
-            // add to array
+            String name = input.nextLine();
             players.add(name);
-//            System.out.println(players);
         }
     }
+
     /**
      * Returns the list of players.
      *
@@ -68,5 +67,10 @@ public class Players {
      */
     public ArrayList<String> getPlayers() {
         return players;
+    }
+
+    public static void main(String[] args) {
+        Players play = new Players();
+        play.createPlayers(2);
     }
 }

@@ -71,17 +71,16 @@ public class PlayersTest {
         assertEquals(7, result);
     }
 
-//    @Test
-//    public void testCreatePlayers() {
-//        Players players;
-//        players = new Players();
-//        int amountPlaying = 2;
-//        String input = "Player 1\nPlayer 2\n";
-//        System.setIn(new ByteArrayInputStream(input.getBytes()));
-//
-//        players.createPlayers(amountPlaying);
-//        ArrayList<String> expectedPlayers = new ArrayList<>(Arrays.asList("Player 1", "Player 2"));
-//        assertEquals(expectedPlayers, players.getPlayers());
-//    }
+    @Test
+    public void testCreatePlayers() {
+        Players players = new Players();
+        int amountPlaying = 3;
+        String input = "George\nBertie\nJohn\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        players.createPlayers(amountPlaying);
+        ArrayList<String> expectedPlayers = new ArrayList<>(Arrays.asList("George", "Bertie", "John"));
+        Assertions.assertEquals(expectedPlayers, players.getPlayers());
+    }
 }
 
